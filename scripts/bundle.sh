@@ -21,6 +21,11 @@ cp "$BUILD_DIR/$APP_NAME" "$MACOS/$APP_NAME"
 # Copy Info.plist
 cp "$APP_NAME/Info.plist" "$CONTENTS/Info.plist"
 
+# Copy app icon
+if [ -f "$APP_NAME/Resources/AppIcon.icns" ]; then
+    cp "$APP_NAME/Resources/AppIcon.icns" "$RESOURCES/AppIcon.icns"
+fi
+
 # Sign with ad-hoc signature
 codesign --force --sign - "$APP_BUNDLE"
 
